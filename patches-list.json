@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.15",
+  "version": "1.0.0-dev.16",
   "patches": [
     {
       "name": "Android Auto",
@@ -69,6 +69,24 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Android Auto projection",
+      "description": "Shows the whole app on an Android Auto screen, used by touch, for example on a back-seat display. Works on any app. The picture follows the display's own 'video allowed' signal. Needs Shizuku, and the patched app installed with the Play Store as installer.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "mediaControls",
+          "title": "Media controls",
+          "description": "Also adds a media entry, so Android Auto can show play, pause and skip next to the map while the app keeps playing. Turn off for apps that play nothing. Ignored when the app has its own media entry.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Android Auto video",

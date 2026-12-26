@@ -1,3 +1,9 @@
+## [1.0.0-dev.16](https://github.com/del-razor/youtube-android-auto-patches/compare/v1.0.0-dev.15...v1.0.0-dev.16) (2026-12-26)
+
+### ✨ New Features
+
+* Android Auto projection patch for any app ([620cfa7](https://github.com/del-razor/youtube-android-auto-patches/commit/620cfa7e2ef247938038d25bd6b4458693e905ce))
+
 ## [1.0.0-dev.15](https://github.com/del-razor/youtube-android-auto-patches/compare/v1.0.0-dev.14...v1.0.0-dev.15) (2026-11-25)
 
 ### 🐛 Bug Fixes
