@@ -151,6 +151,28 @@ These are untested assumptions. Each is marked `GUESS` or `UNTESTED` in the code
   check `adb logcat -s DelrazorAndroidAuto` for "Refused media browser connection".
 - Morphe Manager can apply patches from two bundles to one app in a single run.
 
+## Projection for any app (experimental)
+
+The "Android Auto projection" patch is the car screen above for any app. Morphe offers it for every
+app, and it is off by default, so you choose which apps get it.
+
+- The whole app opens on the Android Auto screen and is used by touch, for example on a back-seat
+  display. It keeps its own name in the Android Auto launcher.
+- Android Auto support the app already has, such as audio, stays in place.
+- Shizuku, the install requirement, the ◀ button and the A/V audio delay work as described above.
+- The "video allowed" signal is followed in the same way: when the display reports "no video", or
+  reports nothing, the picture is covered and audio keeps playing.
+- **Next to the map:** the "Media controls" option (on by default) adds a media entry, so Android
+  Auto can show play, pause and skip beside the map while the app keeps playing. Android Auto may
+  then list the app twice: one entry opens the full screen, the other is audio only. For YouTube,
+  apply "Android Auto" together with "Android Auto video" to get the same.
+- To take it out again, patch the app without it.
+
+For YouTube, use either this patch or "Android Auto video", not both.
+
+Some apps cannot work this way: apps that refuse to run when re-signed, and protected video (DRM),
+which Android shows as black on this kind of display.
+
 ## GasBuddy in Android Auto (experimental)
 
 The "Android Auto gas stations" patch adds a native Android Auto car app to GasBuddy. It uses the

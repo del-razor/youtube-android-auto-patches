@@ -122,12 +122,12 @@ final class CarDisplayHost {
                     if (grantResult == PackageManager.PERMISSION_GRANTED) {
                         bind();
                     } else {
-                        listener.onUnavailable("Shizuku access was denied for YouTube", false);
+                        listener.onUnavailable("Shizuku access was denied for this app", false);
                     }
                 }
             }, mainHandler);
             Shizuku.requestPermission(PERMISSION_REQUEST_CODE);
-            listener.onUnavailable("Allow YouTube in the Shizuku prompt on your phone (one time)", true);
+            listener.onUnavailable("Allow this app in the Shizuku prompt on your phone (one time)", true);
         } catch (Throwable ex) {
             Log.e(TAG, "Shizuku error", ex);
             listener.onUnavailable("Shizuku error: " + ex, false);

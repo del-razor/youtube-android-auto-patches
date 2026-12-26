@@ -57,7 +57,7 @@ import java.lang.ref.WeakReference;
 @SuppressWarnings("unused")
 public class CarVideoActivity extends CarActivity implements SurfaceHolder.Callback {
 
-    private static final String VIRTUAL_DISPLAY_NAME = "DelrazorCarYouTube";
+    private static final String VIRTUAL_DISPLAY_NAME = "DelrazorCarScreen";
 
     /** How long to wait for YouTube to appear on the car display before reporting a failure. */
     private static final long LAUNCH_TIMEOUT_MS = 4000;
@@ -463,9 +463,9 @@ public class CarVideoActivity extends CarActivity implements SurfaceHolder.Callb
                 // Android blocks activity starts from apps in the background.
                 try {
                     displayHost.launch(intent.getComponent());
-                    launchStatus = "opening YouTube";
+                    launchStatus = "opening the app";
                 } catch (Exception ex) {
-                    Log.e(TAG, "Shizuku could not open YouTube on the car display", ex);
+                    Log.e(TAG, "Shizuku could not open the app on the car display", ex);
                     launchStatus = "launch error: " + ex.getMessage();
                     statusVisibleUntil = Long.MAX_VALUE;
                     return;
@@ -479,8 +479,8 @@ public class CarVideoActivity extends CarActivity implements SurfaceHolder.Callb
 
             try {
                 getApplicationContext().startActivity(intent, options.toBundle());
-                launchStatus = "opening YouTube";
-                Log.d(TAG, "Opening YouTube on car display " + hostedDisplayId);
+                launchStatus = "opening the app";
+                Log.d(TAG, "Opening the app on car display " + hostedDisplayId);
                 watchLaunch();
             } catch (SecurityException denied) {
                 // Android lets an app open its first window on its own virtual display only with
@@ -493,14 +493,14 @@ public class CarVideoActivity extends CarActivity implements SurfaceHolder.Callb
                     launchStatus = status;
                     if (failed) {
                         statusVisibleUntil = Long.MAX_VALUE;
-                    } else if (status.equals("opening YouTube")) {
+                    } else if (status.equals("opening the app")) {
                         watchLaunch();
                     }
                     updateStatusView();
                 });
             }
         } catch (Exception ex) {
-            Log.e(TAG, "Could not open YouTube on the car display", ex);
+            Log.e(TAG, "Could not open the app on the car display", ex);
             launchStatus = "launch error: " + ex.getClass().getSimpleName() + ": " + ex.getMessage();
             statusVisibleUntil = Long.MAX_VALUE;
         }
@@ -509,7 +509,7 @@ public class CarVideoActivity extends CarActivity implements SurfaceHolder.Callb
     private void watchLaunch() {
         mainHandler.postDelayed(() -> {
             if (hostedActivity.get() == null && hostedDisplayId != Display.INVALID_DISPLAY) {
-                launchStatus = "YouTube did not open on the car display";
+                launchStatus = "the app did not open on the car display";
                 statusVisibleUntil = Long.MAX_VALUE;
             }
         }, LAUNCH_TIMEOUT_MS);
@@ -522,7 +522,7 @@ public class CarVideoActivity extends CarActivity implements SurfaceHolder.Callb
             try {
                 activity.finishAndRemoveTask();
             } catch (Exception ex) {
-                Log.d(TAG, "Could not close YouTube on the car display: " + ex);
+                Log.d(TAG, "Could not close the app on the car display: " + ex);
             }
         }
         hostedActivity = new WeakReference<>(null);

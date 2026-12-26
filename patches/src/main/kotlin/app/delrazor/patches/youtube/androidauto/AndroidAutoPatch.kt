@@ -4,9 +4,6 @@ import app.delrazor.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 
-private const val MEDIA_SERVICE_CLASS =
-    "app.delrazor.extension.youtube.androidauto.AndroidAutoMediaService"
-
 /**
  * Android Auto lists a media (audio) app when it has a service that answers the
  * `android.media.browse.MediaBrowserService` intent and its car app description
@@ -19,17 +16,7 @@ private val androidAutoAudioResourcePatch = patch {
         addCarAppUse("media")
 
         resourceXml("AndroidManifest.xml").use { manifest ->
-            manifest.elements("application").first().appendChild("service") {
-                setAttribute("android:name", MEDIA_SERVICE_CLASS)
-                // Android Auto runs in another app, so the service must be exported.
-                // The service itself only answers callers it trusts (see the extension).
-                setAttribute("android:exported", "true")
-                appendChild("intent-filter") {
-                    appendChild("action") {
-                        setAttribute("android:name", MEDIA_BROWSER_ACTION)
-                    }
-                }
-            }
+            manifest.addMediaControls()
         }
     }
 }

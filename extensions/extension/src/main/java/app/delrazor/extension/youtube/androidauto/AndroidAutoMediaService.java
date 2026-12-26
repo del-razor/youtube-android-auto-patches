@@ -136,7 +136,7 @@ public class AndroidAutoMediaService extends MediaBrowserService
         } else {
             // TODO: Replace with translatable strings once the patch adds string resources.
             description.setTitle("Nothing playing")
-                    .setSubtitle("Start a video in YouTube on your phone");
+                    .setSubtitle("Start playback in the app");
         }
 
         List<MediaBrowser.MediaItem> items = new ArrayList<>(1);
@@ -186,12 +186,12 @@ public class AndroidAutoMediaService extends MediaBrowserService
         youTubeController = controller;
 
         if (controller == null) {
-            Log.d(TAG, "No YouTube session to mirror");
+            Log.d(TAG, "No media session to mirror");
             proxySession.setMetadata(null);
             proxySession.setPlaybackState(idleState());
             proxySession.setActive(false);
         } else {
-            Log.d(TAG, "Mirroring YouTube session");
+            Log.d(TAG, "Mirroring media session");
             controller.registerCallback(mirrorCallback, mainHandler);
             proxySession.setActive(true);
             mirrorMetadata(controller.getMetadata());
@@ -338,7 +338,7 @@ public class AndroidAutoMediaService extends MediaBrowserService
                     .setState(PlaybackState.STATE_ERROR, 0, 0)
                     .setActions(SUPPORTED_ACTIONS)
                     // TODO: Translatable string.
-                    .setErrorMessage("Start a video in YouTube on your phone first")
+                    .setErrorMessage("Start playback in the app first")
                     .build());
             return null;
         }

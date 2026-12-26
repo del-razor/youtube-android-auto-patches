@@ -49,7 +49,7 @@ public final class AndroidAutoBridge {
         mainHandler.post(() -> {
             try {
                 sessions.add(new WeakReference<>(session));
-                Log.d(TAG, "YouTube media session created");
+                Log.d(TAG, "App media session created");
 
                 Listener current = listener.get();
                 if (current != null) current.onSessionsChanged();

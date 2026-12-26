@@ -166,7 +166,7 @@ public class CarDisplayService extends Binder {
                 | FLAG_ALWAYS_UNLOCKED | FLAG_TOUCH_FEEDBACK_DISABLED;
         if (Build.VERSION.SDK_INT >= 34) flags |= FLAG_OWN_FOCUS;
 
-        display = displayManager().createVirtualDisplay("DelrazorCarYouTube",
+        display = displayManager().createVirtualDisplay("DelrazorCarScreen",
                 width, height, dpi, surface, flags);
         int id = display.getDisplay().getDisplayId();
         Log.d(TAG, "Trusted car display " + id + " created: "

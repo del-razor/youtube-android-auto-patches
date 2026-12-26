@@ -104,46 +104,54 @@ internal fun addCarAppUse(name: String) {
 }
 
 /**
- * Hands every media session YouTube creates to the extension (AndroidAutoBridge), which the
+ * Hands every media session the app creates to the extension (AndroidAutoBridge), which the
  * car entries use for the title, artwork and play, pause and skip controls.
+ *
+ * Apps create media sessions through a copy of androidx MediaSessionCompat, often obfuscated,
+ * which in turn constructs the framework class android.media.session.MediaSession. Framework class
+ * names are never obfuscated, so hooking every construction of it needs no version-specific
+ * fingerprints.
+ *
+ * Call from the execute block of a patch that extends the app with the extension.
+ *
+ * @return How many constructions were hooked. 0 when the app plays no media.
  */
+internal fun hookMediaSessions(): Int {
+    var hookCount = 0
+
+    methodCall(
+        definingClass = "Landroid/media/session/MediaSession;",
+        name = "<init>",
+    ).matchAllMethodIndicesForEach(requireMatches = false) { index ->
+        // Do not hook the session the extension itself creates for Android Auto.
+        if (definingClass.startsWith(EXTENSION_PACKAGE)) return@matchAllMethodIndicesForEach
+
+        val sessionRegister = when (val instruction = getInstruction<Instruction>(index)) {
+            is FiveRegisterInstruction -> instruction.registerC
+            is RegisterRangeInstruction -> instruction.startRegister
+            else -> throw PatchException("Unexpected MediaSession constructor call: $instruction")
+        }
+
+        // The range form works for any register number, including v16 and above.
+        addInstruction(
+            index + 1,
+            "invoke-static/range { v$sessionRegister .. v$sessionRegister }, " +
+                    "$BRIDGE_CLASS->onMediaSessionCreated(Landroid/media/session/MediaSession;)V"
+        )
+        hookCount++
+    }
+
+    Logger.getLogger("AndroidAuto").info("Android Auto: hooked $hookCount media session(s)")
+    return hookCount
+}
+
+/** [hookMediaSessions] for YouTube, which must have a media session to work in the car. */
 internal val mediaSessionHookPatch = patch {
     extendWith("extensions/extension.mpe")
 
     execute {
-        // YouTube creates its media session (used for the notification and background playback)
-        // through an obfuscated copy of androidx MediaSessionCompat, which in turn constructs the
-        // framework class android.media.session.MediaSession. Framework class names are never
-        // obfuscated, so hooking every construction of it works across YouTube versions without
-        // version-specific fingerprints.
-        var hookCount = 0
-
-        methodCall(
-            definingClass = "Landroid/media/session/MediaSession;",
-            name = "<init>",
-        ).matchAllMethodIndicesForEach { index ->
-            // Do not hook the session the extension itself creates for Android Auto.
-            if (definingClass.startsWith(EXTENSION_PACKAGE)) return@matchAllMethodIndicesForEach
-
-            val sessionRegister = when (val instruction = getInstruction<Instruction>(index)) {
-                is FiveRegisterInstruction -> instruction.registerC
-                is RegisterRangeInstruction -> instruction.startRegister
-                else -> throw PatchException("Unexpected MediaSession constructor call: $instruction")
-            }
-
-            // The range form works for any register number, including v16 and above.
-            addInstruction(
-                index + 1,
-                "invoke-static/range { v$sessionRegister .. v$sessionRegister }, " +
-                        "$BRIDGE_CLASS->onMediaSessionCreated(Landroid/media/session/MediaSession;)V"
-            )
-            hookCount++
-        }
-
-        if (hookCount == 0) {
+        if (hookMediaSessions() == 0) {
             throw PatchException("Could not find where YouTube creates its media session")
         }
-
-        Logger.getLogger(this::class.java.name).info("Android Auto: hooked $hookCount media session(s)")
     }
 }

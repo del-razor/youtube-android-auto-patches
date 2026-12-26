@@ -79,10 +79,10 @@ final class CarDisplayLauncher {
             } catch (Throwable ignored) {
             }
             if (hasRoot()) {
-                callback.onStatus("opening YouTube with root", false);
+                callback.onStatus("opening the app with root", false);
                 runInBackground(new String[]{"su", "-c", command}, false, callback);
             } else {
-                callback.onStatus("Android needs Shizuku to open YouTube on the car. "
+                callback.onStatus("Android needs Shizuku to open the app on the car. "
                         + "Start Shizuku on the phone, then reopen this screen.", true);
             }
         }, BINDER_WAIT_MS);
@@ -104,7 +104,7 @@ final class CarDisplayLauncher {
                 return;
             }
             if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-                callback.onStatus("opening YouTube with Shizuku", false);
+                callback.onStatus("opening the app with Shizuku", false);
                 runInBackground(new String[]{"sh", "-c", command}, true, callback);
                 return;
             }
@@ -117,13 +117,13 @@ final class CarDisplayLauncher {
                     if (grantResult == PackageManager.PERMISSION_GRANTED) {
                         launchWithShizuku(command, displayId, component, callback);
                     } else {
-                        callback.onStatus("Shizuku access was denied. Allow YouTube in the "
+                        callback.onStatus("Shizuku access was denied. Allow this app in the "
                                 + "Shizuku app, then reopen this screen.", true);
                     }
                 }
             }, mainHandler);
             Shizuku.requestPermission(SHIZUKU_REQUEST_CODE);
-            callback.onStatus("Allow YouTube in the Shizuku prompt on your phone (one time)", true);
+            callback.onStatus("Allow this app in the Shizuku prompt on your phone (one time)", true);
         } catch (Throwable ex) {
             Log.e(TAG, "Shizuku launch failed", ex);
             callback.onStatus("Shizuku error: " + ex, true);
@@ -153,8 +153,8 @@ final class CarDisplayLauncher {
                 int code = exited ? process.exitValue() : -1;
                 Log.d(TAG, "Car display launch helper exited " + code + ": " + out);
                 failed = code != 0 || out.contains("Error") || out.contains("Exception");
-                result = failed ? "helper could not open YouTube: " + out.trim()
-                        : "opening YouTube";
+                result = failed ? "helper could not open the app: " + out.trim()
+                        : "opening the app";
             } catch (Throwable ex) {
                 Log.e(TAG, "Car display launch helper failed", ex);
                 failed = true;
